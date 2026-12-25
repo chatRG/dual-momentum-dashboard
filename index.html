@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Dual Momentum India — Core</title>
+<link rel="stylesheet" href="dashboard_assets/font.css">
+<style>
+  :root{
+    --paper:#f2eee4;
+    --paper-2:#ebe5d6;
+    --ink:#1c1c17;
+    --muted:#5f5c51;
+    --hair:#c9c0ae;
+    --accent:#e24a22;
+    --accent-soft:#f6e0d4;
+    --red:#a33a2a;
+    --green:#1b6b4a;
+    --sans:"Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--paper);scrollbar-color:var(--hair) var(--paper);scrollbar-width:thin}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:var(--paper)}
+  ::-webkit-scrollbar-thumb{background:var(--hair);border:3px solid var(--paper);border-radius:99px}
+  body{
+    margin:0;
+    color:var(--ink);
+    background:var(--paper);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+  }
+  button,select{font:inherit}
+  button{cursor:pointer}
+  .page{max-width:1180px;margin:0 auto;padding:28px 32px 42px}
+  .masthead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+  .masthead h1{margin:0;font-size:16px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+  .masthead .sub{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+  .statusline{display:flex;align-items:baseline;justify-content:flex-end;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);text-align:right}
+  .statusline .state.live{color:var(--green)}
+  .statusline .state.offline{color:var(--red)}
+  .text-btn{border:0;background:transparent;padding:0 0 1px;color:var(--ink);font-size:12.5px;text-decoration:none;border-bottom:1px solid var(--hair)}
+  .text-btn:hover{border-bottom-color:var(--accent);color:var(--accent)}
+  .text-btn:disabled{color:var(--muted);cursor:wait;text-decoration:none}
+  .dateline{display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px 0 11px;border-bottom:1px solid var(--hair);font-size:11.5px;color:var(--muted)}
+  .dateline b{color:var(--ink);font-weight:500}
+  .dateline span{white-space:nowrap}
+  .decision{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:40px;padding:34px 0 30px;align-items:start}
+  .verb{margin:0;font-size:24px;font-weight:600;line-height:1.12;letter-spacing:-.02em;color:var(--accent)}
+  .verb.hold{color:var(--ink)}
+  .ticker{margin:4px 0 8px;font-size:clamp(38px,5.8vw,60px);line-height:.95;letter-spacing:-.025em;font-weight:600;overflow-wrap:anywhere}
+  .asset-desc{margin:0 0 16px;font-size:14px;color:var(--muted)}
+  .reason{margin:0;max-width:56ch;font-size:14.5px;line-height:1.5;text-wrap:balance}
+  .reason b{font-weight:600}
+  .desk{border-top:1px solid var(--ink);padding-top:12px}
+  .desk label{display:block;margin-bottom:5px;font-size:12px;color:var(--muted)}
+  .holding-label{display:block;margin-bottom:6px;font-size:12px;color:var(--muted)}
+  .holding-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:420px}
+  .holding-btn{font:inherit;font-size:11px;line-height:1.2;padding:7px 3px;border:1px solid var(--hair);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+  .holding-btn:hover{border-color:var(--ink)}
+  .holding-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+  .holding-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .instruction{margin:16px 0 0;max-width:36ch;font-size:15px;line-height:1.5;text-wrap:balance}
+  .evidence{border-top:1px solid var(--ink);padding:16px 0 8px}
+  .section-head{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+  .section-head h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-.025em}
+  .section-head p{margin:0;font-size:12.5px;color:var(--muted);text-wrap:pretty}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;min-width:680px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  caption{caption-side:top;text-align:left;padding:0 0 8px;font-size:12px;color:var(--muted)}
+  th{padding:0 16px 8px 0;text-align:left;font-size:12px;font-weight:500;color:#48463d;border-bottom:1px solid var(--hair);white-space:nowrap}
+  th.num,td.num{text-align:right;padding-right:0;padding-left:16px}
+  td{padding:15px 16px 15px 0;border-bottom:1px solid var(--hair);font-size:15px;vertical-align:baseline}
+  tbody tr:last-child td{border-bottom:0}
+  .asset-cell{display:flex;flex-direction:column;gap:1px}
+  .asset-name{font-weight:500}
+  .asset-code{font-size:11.5px;letter-spacing:.045em;color:var(--muted)}
+  tr.target{--row-bg:var(--accent-soft)}
+  tr.target td{background:var(--row-bg)}
+  tr.target td:first-child{box-shadow:inset 3px 0 0 var(--accent);padding-left:12px}
+  tr.target .asset-name,tr.target .val{font-weight:600}
+  tr.cash td{border-top:1px solid var(--ink)}
+  td.num.neg{color:var(--red)}
+  td.num.lead{font-weight:600}
+  .vs{color:var(--muted);font-size:13px}
+  .readout{margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);font-size:13px;line-height:1.5;color:var(--muted);text-wrap:balance}
+  .readout b{color:var(--ink);font-weight:500}
+  footer{display:grid;grid-template-columns:1.55fr .85fr;gap:48px;border-top:1px solid var(--ink);margin-top:30px;padding-top:18px}
+  .rules{display:grid;gap:8px;margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+  .rules p{margin:0;text-wrap:balance}
+  .rules b{color:var(--ink);font-weight:500}
+  .source{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+  .source p{margin:0 0 8px;text-wrap:balance}
+  .source a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  @media (max-width:900px){
+    .page{padding:24px 28px 36px}
+    .decision{grid-template-columns:minmax(0,1fr);gap:26px;padding:26px 0 24px}
+    .desk{border-top:1px solid var(--ink)}
+    .instruction{max-width:48ch}
+    footer{grid-template-columns:1fr;gap:16px}
+  }
+  @media (max-width:720px){
+    .masthead{display:block}
+    .statusline{justify-content:flex-start;text-align:left;margin-top:10px}
+    th:first-child,td:first-child{position:sticky;left:0;z-index:1;background:var(--row-bg,var(--paper))}
+    th:first-child{background:var(--paper)}
+    .dateline{gap:6px 18px}
+  }
+  @media (max-width:560px){
+    .page{padding:18px 14px 30px}
+    .ticker{font-size:clamp(38px,12vw,54px)}
+    .verb{font-size:21px}
+    .dateline{font-size:10.5px;gap:4px 6px}
+    table{min-width:0}
+    th,td{padding-right:8px}
+    th.num,td.num{padding-left:8px}
+    th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none}
+    td{padding-top:13px;padding-bottom:13px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div>
+      <h1>Dual Momentum India</h1>
+      <p class="sub">Core signal · NIFTY 50 · Next 50 · Gold · Cash</p>
+    </div>
+    <div class="statusline">
+      <span class="state" id="status">Fetching NAV…</span>
+      <button class="text-btn" id="refreshBtn" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <div class="dateline">
+    <span>Signal <b id="asOf">—</b></span>
+    <span>Latest <b id="latestAsOf">—</b></span>
+    <span>Next <b id="nextDecisionTop">—</b></span>
+  </div>
+
+  <main>
+    <section class="decision" aria-labelledby="targetTicker">
+      <div>
+        <p class="verb" id="verb">Buy</p>
+        <h2 class="ticker" id="targetTicker">JUNIORBEES</h2>
+        <p class="asset-desc" id="targetDesc">NIFTY Next 50 ETF · 100% of the core</p>
+        <p class="reason" id="reason"><b>Highest 9-month return.</b> Crash filter off.</p>
+      </div>
+
+      <aside class="desk" aria-label="Trade plan">
+        <span class="holding-label" id="holdingLabel">You currently hold</span>
+        <div class="holding-buttons" id="holdingGroup" role="group" aria-labelledby="holdingLabel">
+          <button class="holding-btn" type="button" data-value="CASH" aria-pressed="true" aria-label="Cash / not invested">Cash</button>
+          <button class="holding-btn" type="button" data-value="LIQUIDCASE" aria-pressed="false" aria-label="LIQUIDCASE">Liquid</button>
+          <button class="holding-btn" type="button" data-value="NIFTYBEES" aria-pressed="false" aria-label="NIFTYBEES">Nifty 50</button>
+          <button class="holding-btn" type="button" data-value="JUNIORBEES" aria-pressed="false" aria-label="JUNIORBEES">Next 50</button>
+          <button class="holding-btn" type="button" data-value="GOLDBEES" aria-pressed="false" aria-label="GOLDBEES">Gold</button>
+        </div>
+        <p class="instruction" id="instruction">Buy JUNIORBEES. 100% of core. Limit near iNAV.</p>
+      </aside>
+    </section>
+
+    <section class="evidence" aria-labelledby="evidenceTitle">
+      <div class="section-head">
+        <h2 id="evidenceTitle">The 9-month numbers</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Trailing 9-month NAV returns for the four assets in the Dual Momentum India core, with the confirmed month-end signal and the latest provisional reading.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Asset</th>
+              <th scope="col" class="num">9m to 30 Nov</th>
+              <th scope="col" class="num">9m to 24 Dec</th>
+              <th scope="col" class="num">NAV, 24 Dec</th>
+              <th scope="col" class="num">vs cash, 30 Nov</th>
+            </tr>
+          </thead>
+          <tbody id="assetRows"></tbody>
+        </table>
+      </div>
+      <div class="readout">
+        <p id="readoutLine"></p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="rules">
+        <p><b>Rule.</b> NIFTY 50 9m ≤ LIQUIDCASE → cash. Else best of NIFTY 50, Next 50, Gold.</p>
+      </div>
+      <div class="source">
+        <p>NAV: AMFI via <a href="https://api.mfapi.in" target="_blank" rel="noreferrer">api.mfapi.in</a> · refresh after 6pm IST month-end · not advice.</p>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const ASSETS = [
+    { key:"NIFTYBEES",  name:"NIFTY 50",      fullName:"NIFTY 50 ETF",       ticker:"NIFTYBEES",  scheme:140084 },
+    { key:"JUNIORBEES", name:"NIFTY Next 50", fullName:"NIFTY Next 50 ETF",  ticker:"JUNIORBEES", scheme:140085 },
+    { key:"GOLDBEES",   name:"Gold",          fullName:"Gold ETF",           ticker:"GOLDBEES",   scheme:140088 },
+    { key:"LIQUIDCASE", name:"Cash",          fullName:"Cash ETF · 1D rate", ticker:"LIQUIDCASE", scheme:152327 }
+  ];
+  const CASH_KEY = "LIQUIDCASE", NIFTY_KEY = "NIFTYBEES";
+  const RISK_KEYS = ["NIFTYBEES", "JUNIORBEES", "GOLDBEES"];
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  // Snapshot as of 24 Dec 2026 — used only if api.mfapi.in cannot be reached.
+  const FALLBACK = {
+    latestNav: { NIFTYBEES:288.5283, JUNIORBEES:775.6426, GOLDBEES:102.9923, LIQUIDCASE:117.6014 },
+    confirmed: { ym:"2026-11", asOf:"2026-11-30", returns:{ NIFTYBEES:4.78, JUNIORBEES:6.86, GOLDBEES:-21.57, LIQUIDCASE:3.77 } },
+    provisional: { asOf:"2026-12-24", returns:{ NIFTYBEES:11.30, JUNIORBEES:15.54, GOLDBEES:-11.20, LIQUIDCASE:3.81 } }
+  };
+
+  const el = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, "0");
+  const pct = (x) => (x == null || !isFinite(x)) ? "—" : `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(2)}%`;
+  const nav = (x) => (x == null || !isFinite(x)) ? "—" : Number(x).toLocaleString("en-IN", { minimumFractionDigits:2, maximumFractionDigits:2 });
+  const pp = (x) => `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(2)} pp`;
+
+  let state = null;
+  let loading = false;
+  let currentHolding = "CASH";
+  const HOLDING_VALUES = ["CASH", "LIQUIDCASE", "NIFTYBEES", "JUNIORBEES", "GOLDBEES"];
+
+  function istNow() {
+    const parts = {};
+    new Intl.DateTimeFormat("en-CA", { timeZone:"Asia/Kolkata", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false })
+      .formatToParts(new Date()).forEach(p => { if (p.type !== "literal") parts[p.type] = p.value; });
+    const y = +parts.year, m = +parts.month, d = +parts.day;
+    return { y, m, d, ym:`${y}-${pad(m)}`, iso:`${y}-${pad(m)}-${pad(d)}`, time:`${parts.hour}:${parts.minute}` };
+  }
+  function lastWeekday(y, m) {
+    const d = new Date(Date.UTC(y, m, 0));
+    while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d.setUTCDate(d.getUTCDate() - 1);
+    return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+  }
+  function nextDecision() {
+    const now = istNow();
+    const thisMonthLast = lastWeekday(now.y, now.m);
+    if (now.iso <= thisMonthLast) return thisMonthLast;
+    const nm = now.m === 12 ? 1 : now.m + 1, ny = now.m === 12 ? now.y + 1 : now.y;
+    return lastWeekday(ny, nm);
+  }
+  function ymShift(ym, delta) {
+    let [y, m] = ym.split("-").map(Number);
+    const total = y * 12 + (m - 1) + delta;
+    return `${Math.floor(total / 12)}-${pad((total % 12) + 1)}`;
+  }
+  function monthLabel(ym) {
+    const [y, m] = ym.split("-").map(Number);
+    return `${MONTHS[m - 1]} ${y}`;
+  }
+  function dateLabel(iso) {
+    if (!iso) return "—";
+    const [y, m, d] = iso.split("-").map(Number);
+    return `${d} ${MONTHS[m - 1]} ${y}`;
+  }
+  function parseMfapi(json) {
+    if (!json || !Array.isArray(json.data)) throw new Error("Unexpected NAV response");
+    const rows = [];
+    for (const r of json.data) {
+      const mm = /^(\d{2})-(\d{2})-(\d{4})$/.exec(r.date || "");
+      const val = Number(String(r.nav).replace(/,/g, ""));
+      if (!mm || !isFinite(val) || val <= 0) continue;
+      const [, dd, mo, yyyy] = mm;
+      rows.push({ iso:`${yyyy}-${mo}-${dd}`, ym:`${yyyy}-${mo}`, nav:val, date:Date.UTC(+yyyy, +mo - 1, +dd) });
+    }
+    rows.sort((a, b) => a.date - b.date);
+    if (rows.length < 20) throw new Error("Not enough NAV history");
+    return rows;
+  }
+  function buildSeries(rows) {
+    const monthMap = new Map();
+    for (const r of rows) {
+      const prev = monthMap.get(r.ym);
+      if (!prev || r.date > prev.date) monthMap.set(r.ym, r);
+    }
+    return { rows, monthMap };
+  }
+  function looksLikeCompleteMonth(ym, monthRow, now) {
+    if (ym < now.ym) return true;
+    if (ym > now.ym) return false;
+    return monthRow.iso >= lastWeekday(now.y, now.m);
+  }
+  function returnAtMonthEnd(series, ym) {
+    const a = series.monthMap.get(ym), b = series.monthMap.get(ymShift(ym, -9));
+    if (!a || !b) return null;
+    return (a.nav / b.nav - 1) * 100;
+  }
+  function latestReturn(series) {
+    const rows = series.rows, last = rows[rows.length - 1];
+    const [y0, m0, d0] = last.iso.split("-").map(Number);
+    let y = y0, m = m0 - 9;
+    if (m <= 0) { m += 12; y -= 1; }
+    const lastDay = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const target = Date.UTC(y, m - 1, Math.min(d0, lastDay));
+    let start = rows[0];
+    for (const r of rows) { if (r.date <= target) start = r; else break; }
+    return { ret:(last.nav / start.nav - 1) * 100, asOf:last.iso, nav:last.nav };
+  }
+  function classify(returns) {
+    const crash = returns[NIFTY_KEY] <= returns[CASH_KEY];
+    let target = CASH_KEY;
+    if (!crash) target = RISK_KEYS.reduce((best, k) => returns[k] > returns[best] ? k : best, RISK_KEYS[0]);
+    return { crash, target };
+  }
+  async function fetchAsset(asset) {
+    const res = await fetch(`https://api.mfapi.in/mf/${asset.scheme}?t=${Date.now()}`, { cache:"no-store" });
+    if (!res.ok) throw new Error(`${asset.ticker} HTTP ${res.status}`);
+    return buildSeries(parseMfapi(await res.json()));
+  }
+
+  async function loadLive() {
+    if (loading) return;
+    loading = true;
+    el("refreshBtn").disabled = true;
+    el("refreshBtn").textContent = "Refreshing…";
+    el("status").textContent = "Fetching NAV…";
+    el("status").className = "state";
+    try {
+      const entries = await Promise.all(ASSETS.map(async a => [a.key, await fetchAsset(a)]));
+      const series = Object.fromEntries(entries);
+      const now = istNow();
+      const live = {};
+      for (const a of ASSETS) live[a.key] = latestReturn(series[a.key]);
+
+      const common = [...series[NIFTY_KEY].monthMap.keys()].filter(ym => ASSETS.every(a => series[a.key].monthMap.has(ym)));
+      let confirmedYm = null;
+      for (let i = common.length - 1; i >= 0; i--) {
+        const ym = common[i];
+        if (looksLikeCompleteMonth(ym, series[NIFTY_KEY].monthMap.get(ym), now)) { confirmedYm = ym; break; }
+      }
+      if (!confirmedYm) throw new Error("No complete month-end available");
+      const confirmedReturns = {};
+      for (const a of ASSETS) confirmedReturns[a.key] = returnAtMonthEnd(series[a.key], confirmedYm);
+      if (Object.values(confirmedReturns).some(v => v == null)) throw new Error("Missing 9-month history");
+
+      const provisionalReturns = Object.fromEntries(ASSETS.map(a => [a.key, live[a.key].ret]));
+      state = {
+        live:true,
+        confirmed:{ ym:confirmedYm, asOf:series[NIFTY_KEY].monthMap.get(confirmedYm).iso, returns:confirmedReturns, ...classify(confirmedReturns) },
+        provisional:{ asOf:live[NIFTY_KEY].asOf, returns:provisionalReturns, ...classify(provisionalReturns) },
+        latestNav:Object.fromEntries(ASSETS.map(a => [a.key, live[a.key].nav]))
+      };
+      el("status").textContent = "Live NAV · AMFI";
+      el("status").className = "state live";
+    } catch (err) {
+      console.warn("Live NAV fetch failed; using snapshot.", err);
+      state = {
+        live:false,
+        confirmed:{ ym:FALLBACK.confirmed.ym, asOf:FALLBACK.confirmed.asOf, returns:{ ...FALLBACK.confirmed.returns }, ...classify(FALLBACK.confirmed.returns) },
+        provisional:{ asOf:FALLBACK.provisional.asOf, returns:{ ...FALLBACK.provisional.returns }, ...classify(FALLBACK.provisional.returns) },
+        latestNav:{ ...FALLBACK.latestNav }
+      };
+      el("status").textContent = "Offline snapshot · 24 Dec 2026";
+      el("status").className = "state offline";
+    } finally {
+      loading = false;
+      el("refreshBtn").disabled = false;
+      el("refreshBtn").textContent = "Refresh";
+      render();
+    }
+  }
+
+  function assetByKey(key) { return ASSETS.find(a => a.key === key); }
+
+  function render() {
+    if (!state) return;
+    const c = state.confirmed, p = state.provisional;
+    const targetAsset = assetByKey(c.target);
+    const isCash = c.target === CASH_KEY;
+    const nifty = c.returns[NIFTY_KEY], cash = c.returns[CASH_KEY], spread = nifty - cash;
+    const nextIso = nextDecision();
+    const holding = currentHolding;
+
+    el("asOf").textContent = dateLabel(c.asOf);
+    el("latestAsOf").textContent = dateLabel(p.asOf);
+    el("nextDecisionTop").textContent = dateLabel(nextIso);
+
+    let verb, instruction;
+    if (holding === "CASH") {
+      verb = "Buy";
+      instruction = `Buy ${targetAsset.ticker}. 100%\u00a0of\u00a0core. Limit near iNAV.`;
+    } else if (holding === c.target) {
+      verb = "Hold";
+      instruction = `Hold ${targetAsset.ticker}. No trade.`;
+    } else {
+      const held = assetByKey(holding);
+      verb = "Switch to";
+      instruction = `Sell ${held.ticker}. Buy ${targetAsset.ticker}. 100%\u00a0of\u00a0core.`;
+    }
+    el("verb").textContent = verb;
+    el("verb").className = "verb" + (verb === "Hold" ? " hold" : "");
+    el("targetTicker").textContent = targetAsset.ticker;
+    el("targetDesc").textContent = `${targetAsset.fullName} · 100% of the core`;
+    el("instruction").textContent = instruction;
+
+    el("reason").innerHTML = isCash
+      ? `<b>Crash filter on.</b> Hold cash.`
+      : `<b>Highest 9-month return.</b> Crash filter off.`;
+
+    const riskRows = RISK_KEYS.map(k => assetByKey(k)).sort((a, b) => c.returns[b.key] - c.returns[a.key]);
+    const allRows = [...riskRows, assetByKey(CASH_KEY)];
+    el("assetRows").innerHTML = allRows.map(a => {
+      const isTarget = a.key === c.target, isCashRow = a.key === CASH_KEY;
+      const v = c.returns[a.key], latestV = p.returns[a.key];
+      const vs = isCashRow ? "—" : pp(v - cash);
+      return `<tr class="${isTarget ? "target" : ""}${isCashRow ? " cash" : ""}">
+        <td><div class="asset-cell"><span class="asset-name">${a.name}</span><span class="asset-code">${a.ticker}</span></div></td>
+        <td class="num ${v < 0 ? "neg" : ""} val">${pct(v)}</td>
+        <td class="num ${latestV < 0 ? "neg" : ""}">${pct(latestV)}</td>
+        <td class="num">₹${nav(state.latestNav[a.key])}</td>
+        <td class="num vs">${vs}</td>
+      </tr>`;
+    }).join("");
+
+    const pTarget = assetByKey(p.target);
+    const same = p.target === c.target;
+    el("readoutLine").innerHTML = c.crash
+      ? `<b>Crash filter on.</b> Cash is the holding; latest NAV agrees.`
+      : `<b>Crash filter off.</b> ${targetAsset.name.replace(" ", "\u00a0")} leads; ${same ? "latest NAV agrees." : `latest NAV says ${pTarget.ticker}.`}`;
+  }
+
+  function setHolding(value, persist = true) {
+    if (!HOLDING_VALUES.includes(value)) return;
+    currentHolding = value;
+    document.querySelectorAll(".holding-btn").forEach(btn => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.value === value));
+    });
+    if (persist) { try { localStorage.setItem("dmi_holding", value); } catch (_) {} }
+    render();
+  }
+
+  el("refreshBtn").addEventListener("click", loadLive);
+  document.querySelectorAll(".holding-btn").forEach(btn => {
+    btn.addEventListener("click", () => setHolding(btn.dataset.value));
+  });
+  try {
+    const saved = localStorage.getItem("dmi_holding");
+    if (saved && HOLDING_VALUES.includes(saved)) setHolding(saved, false);
+  } catch (_) {}
+
+  loadLive();
+  setInterval(() => { if (!document.hidden) loadLive(); }, 15 * 60 * 1000);
+})();
+</script>
+</body>
+</html>
