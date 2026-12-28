@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="dashboard_assets/font.css">
 <style>
   :root{
-    --paper:#f2eee4; --paper-2:#ebe5d6; --ink:#1c1c17; --muted:#5f5c51;
-    --hair:#c9c0ae; --accent:#e24a22; --accent-soft:#f6e0d4; --red:#a33a2a; --green:#1b6b4a;
+    --paper:#f2eee4; --ink:#1c1c17; --muted:#5f5c51; --hair:#c9c0ae;
+    --accent:#e24a22; --accent-soft:#f6e0d4; --red:#a33a2a; --green:#1b6b4a;
     --sans:"Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   }
   *{box-sizing:border-box}
@@ -25,7 +25,7 @@
   .statusline{display:flex;align-items:baseline;justify-content:flex-end;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);text-align:right}
   .statusline .state.live{color:var(--green)}
   .statusline .state.offline{color:var(--red)}
-  .text-btn{border:0;background:transparent;padding:0 0 1px;color:var(--ink);font-size:12.5px;text-decoration:none;border-bottom:1px solid var(--hair)}
+  .text-btn{border:0;background:transparent;padding:0 0 1px;color:var(--ink);font-size:12.5px;border-bottom:1px solid var(--hair)}
   .text-btn:hover{border-bottom-color:var(--accent);color:var(--accent)}
   .text-btn:disabled{color:var(--muted);cursor:wait}
   .dateline{display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px 0 11px;border-bottom:1px solid var(--hair);font-size:11.5px;color:var(--muted)}
@@ -45,12 +45,11 @@
   .hold-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   .hold-grid .field{margin-bottom:8px}
   .desk .hint{margin:0 0 12px;font-size:12px;color:var(--muted)}
-  .desk-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
   .instruction{margin:14px 0 0;max-width:40ch;font-size:15px;line-height:1.5;text-wrap:balance}
   .evidence{border-top:1px solid var(--ink);padding:16px 0 8px}
   .section-head{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
   .section-head h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-.025em}
-  .section-head p{margin:0;font-size:12.5px;color:var(--muted);max-width:88ch;text-wrap:pretty}
+  .section-head p{margin:0;font-size:12.5px;color:var(--muted)}
   .table-wrap{overflow-x:auto}
   table{width:100%;min-width:760px;border-collapse:collapse;font-variant-numeric:tabular-nums}
   th{padding:0 14px 8px 0;text-align:left;font-size:12px;font-weight:500;color:#48463d;border-bottom:1px solid var(--hair);white-space:nowrap}
@@ -66,41 +65,19 @@
   .buy{color:var(--green);font-weight:600}
   .sell{color:var(--red);font-weight:600}
   .hold{color:var(--muted)}
-  .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:4px 0 18px}
-  .kpi{border-top:1px solid var(--ink);padding-top:9px}
-  .kpi .v{font-size:23px;font-weight:600;letter-spacing:-.02em}
-  .kpi .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
-  .kpi .s{font-size:11px;color:var(--muted);margin-top:2px}
   .readout{margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);font-size:13px;line-height:1.55;color:var(--muted);text-wrap:balance}
   .readout b{color:var(--ink);font-weight:500}
-  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:4px}
-  .step{border-top:1px solid var(--hair);padding-top:10px}
-  .step .n{font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.08em}
-  .step .t{font-size:14px;font-weight:600;margin:3px 0 4px}
-  .step .d{font-size:12.5px;color:var(--muted);line-height:1.5}
-  .note{border-left:3px solid var(--accent);background:rgba(226,74,34,.06);padding:10px 12px;margin:14px 0 0;font-size:13px;line-height:1.55}
-  .note b{font-weight:600}
-  footer{display:grid;grid-template-columns:1.55fr .85fr;gap:48px;border-top:1px solid var(--ink);margin-top:30px;padding-top:18px}
-  .rules{display:grid;gap:8px;margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
-  .rules p{margin:0;text-wrap:balance}
-  .rules b{color:var(--ink);font-weight:500}
-  .source{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
-  .source p{margin:0 0 8px;text-wrap:balance}
-  .source a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  footer{border-top:1px solid var(--ink);margin-top:30px;padding-top:18px;font-size:12px;color:var(--muted)}
+  footer p{margin:0}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   @media (max-width:900px){
     .page{padding:24px 24px 36px}
     .decision{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px 0 22px}
-    .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-    footer{grid-template-columns:1fr;gap:16px}
   }
   @media (max-width:620px){
     .page{padding:18px 14px 30px}
     .masthead{display:block}
     .statusline{justify-content:flex-start;text-align:left;margin-top:10px}
-    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .steps{grid-template-columns:1fr}
     .hold-grid{grid-template-columns:1fr}
     table{min-width:0}
     th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none}
@@ -111,9 +88,9 @@
 <div class="page">
   <header class="masthead">
     <div>
-      <p class="eyebrow">Prop Desk Factory · Final Strategy</p>
+      <p class="eyebrow">Final Strategy</p>
       <h1>Broad Equal-Thirds ETF Core</h1>
-      <p class="sub">1/3 NIFTY 500 &nbsp;·&nbsp; 1/3 NIFTY Next 50 &nbsp;·&nbsp; 1/3 Gold &nbsp;·&nbsp; rebalance once a month</p>
+      <p class="sub">1/3 MONIFTY500 &nbsp;·&nbsp; 1/3 JUNIORBEES &nbsp;·&nbsp; 1/3 GOLDBEES &nbsp;·&nbsp; month-end rebalance</p>
     </div>
     <div class="statusline">
       <span class="state" id="status">Fetching NAV…</span>
@@ -132,8 +109,8 @@
       <div>
         <p class="verb" id="verb">Buy equal thirds</p>
         <h2 class="ticker" id="targetTicker">33.3 × 3</h2>
-        <p class="asset-desc" id="targetDesc">NIFTY 500 index fund &nbsp;+&nbsp; JUNIORBEES &nbsp;+&nbsp; GOLDBEES</p>
-        <p class="reason" id="reason"><b>No momentum switch. No cash filter.</b> Put one-third in each sleeve. On the last NSE trading day of the month, check the three values at the close; on the next session, trim the winners and top up the laggards back to one-third each.</p>
+        <p class="asset-desc" id="targetDesc">MONIFTY500 &nbsp;+&nbsp; JUNIORBEES &nbsp;+&nbsp; GOLDBEES</p>
+        <p class="reason"><b>Equal thirds. Month-end rebalance. No signal.</b> Last NSE trading day close: check values. Next session close: rebalance to 33.3% each.</p>
       </div>
 
       <aside class="desk" aria-label="Buy plan inputs">
@@ -141,29 +118,27 @@
         <input class="field" id="cashInput" type="number" inputmode="numeric" min="0" step="1000" value="1000000">
         <label>Current holdings, optional (₹)</label>
         <div class="hold-grid">
-          <input class="field" id="curN500" type="number" inputmode="numeric" min="0" step="1000" value="0" aria-label="Current NIFTY 500 value">
+          <input class="field" id="curN500" type="number" inputmode="numeric" min="0" step="1000" value="0" aria-label="Current MONIFTY500 value">
           <input class="field" id="curJUNIOR" type="number" inputmode="numeric" min="0" step="1000" value="0" aria-label="Current JUNIORBEES value">
           <input class="field" id="curGOLD" type="number" inputmode="numeric" min="0" step="1000" value="0" aria-label="Current GOLDBEES value">
         </div>
-        <p class="hint">Enter current values to get buy/sell orders; leave all zero for a fresh ₹10L.</p>
-        <div class="desk-actions">
-          <button class="text-btn" id="resetBtn" type="button">Reset to ₹10L fresh</button>
-        </div>
-        <p class="instruction" id="instruction">Buy the three sleeves in equal amounts. Use limit orders near iNAV.</p>
+        <p class="hint">Enter current values for rebalance orders. Leave zero for fresh ₹10L.</p>
+        <button class="text-btn" id="resetBtn" type="button">Reset to ₹10L fresh</button>
+        <p class="instruction" id="instruction">Buy the three ETFs in equal amounts. Use limit orders near iNAV.</p>
       </aside>
     </section>
 
     <section class="evidence" aria-labelledby="ordersTitle">
       <div class="section-head">
         <h2 id="ordersTitle">What to buy</h2>
-        <p id="ordersSub">At ₹10L fresh money, equal thirds. ETF units are rounded down; index-fund units can be fractional.</p>
+        <p>Fresh ₹10L shown. Enter current values for rebalance orders.</p>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th scope="col">Sleeve</th>
-              <th scope="col">Vehicle</th>
+              <th scope="col">ETF</th>
               <th scope="col" class="num">Current</th>
               <th scope="col" class="num">Target 33.3%</th>
               <th scope="col" class="num">Action</th>
@@ -176,58 +151,11 @@
       </div>
       <div class="readout">
         <p id="totalLine"></p>
-        <p id="altLine"></p>
       </div>
-    </section>
-
-    <section class="evidence" aria-labelledby="perfTitle">
-      <div class="section-head">
-        <h2 id="perfTitle">Why this is the final answer</h2>
-        <p>After tax, current-law gold slab, 8 bps/side, NIFTY 500 fund 0.25% TER, accumulating ETF prices, 2013-01-02 → 2026-12-23. Historical simulation, not a guarantee.</p>
-      </div>
-      <div class="kpis">
-        <div class="kpi"><div class="v">12.07%</div><div class="l">After-tax CAGR</div><div class="s">₹10L → ₹49.12L</div></div>
-        <div class="kpi"><div class="v">0.47</div><div class="l">Sharpe</div><div class="s">rf 6.5%</div></div>
-        <div class="kpi"><div class="v">−25.72%</div><div class="l">Max drawdown</div><div class="s">COVID 2020</div></div>
-        <div class="kpi"><div class="v">11.74%</div><div class="l">Volatility</div><div class="s">annualised</div></div>
-        <div class="kpi"><div class="v">11 / 14</div><div class="l">Positive years</div><div class="s">2015, 2018, 2026 down</div></div>
-        <div class="kpi"><div class="v">0.25%</div><div class="l">Index-fund TER</div><div class="s">0.39% ETF case: 12.02%</div></div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Strategy</th><th scope="col" class="num">CAGR</th><th scope="col" class="num">Sharpe</th><th scope="col" class="num">MaxDD</th><th scope="col" class="num">₹10L becomes</th></tr></thead>
-          <tbody>
-            <tr class="target"><td><b>Broad Equal-Thirds (0.25% TER)</b></td><td class="num"><b>12.07%</b></td><td class="num">0.47</td><td class="num">−25.72%</td><td class="num"><b>₹49.12L</b></td></tr>
-            <tr><td>Old Equal-Thirds (NIFTYBEES)</td><td class="num">11.78%</td><td class="num">0.47</td><td class="num">−24.90%</td><td class="num">₹47.38L</td></tr>
-            <tr><td>F2 core + 9m momentum</td><td class="num">11.47%</td><td class="num">0.47</td><td class="num">−19.71%</td><td class="num">₹45.59L</td></tr>
-            <tr><td>NIFTY 500 TRI</td><td class="num">12.17%</td><td class="num">0.35</td><td class="num">−38.22%</td><td class="num">₹49.76L</td></tr>
-            <tr><td>NIFTYBEES</td><td class="num">11.00%</td><td class="num">0.31</td><td class="num">−36.34%</td><td class="num">₹42.96L</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note"><b>Why not dual momentum?</b> F2 (50% static 70/30 core + 50% 9m dual momentum) was the runner-up, but the 9m lookback is fragile: 8m and 10m collapse to roughly 0.2-0.3 Sharpe. The final strategy has no timing signal and no cash filter. Options and MCX were tested on real 2020-2026 / 2022-2026 data; 0 of 515 options configurations pass after tax, and commodity trend/carry/options fail the bar.</div>
-    </section>
-
-    <section class="evidence" aria-labelledby="rulesTitle">
-      <div class="section-head"><h2 id="rulesTitle">How to run it — 10 minutes a month</h2></div>
-      <div class="steps">
-        <div class="step"><div class="n">01</div><div class="t">Buy the three sleeves</div><div class="d">NIFTY 500 index fund (Motilal Oswal Direct Growth, or MONIFTY500 ETF), JUNIORBEES and GOLDBEES — one-third each.</div></div>
-        <div class="step"><div class="n">02</div><div class="t">Mark the calendar</div><div class="d">On the last NSE trading day of each month, note the three values at the close. If it is a holiday, use the previous trading day.</div></div>
-        <div class="step"><div class="n">03</div><div class="t">Rebalance next session</div><div class="d">At the next session's close, trim the overweight sleeve and buy the underweight sleeve back to 33.3% each. Use limit orders near iNAV.</div></div>
-        <div class="step"><div class="n">04</div><div class="t">Do nothing else</div><div class="d">No leverage, no options, no momentum switching, no mid-month trades. Review yearly against the kill criteria in FINAL_STRATEGY.md.</div></div>
-      </div>
-      <div class="readout"><p><b>Starting today:</b> fresh money can be deployed at equal thirds at the next session close. <b>Existing holdings:</b> enter current values above; the page tells you what to buy or sell. <b>1-Jan-2027 is a normal NSE trading day</b> (NSE circular NSE/CMTR/78111; first 2027 holiday is 26-Jan).</p></div>
     </section>
 
     <footer>
-      <div class="rules">
-        <p><b>Rule.</b> Equal weight (33.3% each) at every month-end; next-session execution; no signal; no leverage; Indian instruments only.</p>
-        <p><b>Tax.</b> Equity STCG 20.8% / LTCG 13% above ₹1.25L; gold slab up to 31.2%, no §112A exemption; after-tax figures use current law and lot-level FIFO.</p>
-      </div>
-      <div class="source">
-        <p>NAV: AMFI via <a href="https://api.mfapi.in" target="_blank" rel="noreferrer">api.mfapi.in</a> (refresh after 6pm IST) · fallback snapshot 24 Dec 2026. Not investment advice.</p>
-        <p>Full evidence: <a href="https://github.com/chatRG/prop-desk-factory" target="_blank" rel="noreferrer">chatRG/prop-desk-factory</a> · dashboard source: <a href="https://github.com/chatRG/dual-momentum-dashboard" target="_blank" rel="noreferrer">chatRG/dual-momentum-dashboard</a>.</p>
-      </div>
+      <p>Not investment advice. NAV via api.mfapi.in.</p>
     </footer>
   </main>
 </div>
@@ -236,17 +164,16 @@
 (() => {
   "use strict";
   const ASSETS = [
-    { key:"N500", name:"NIFTY 500", vehicle:"Motilal Oswal Nifty 500 Index Fund — Direct Growth", ticker:"NIFTY 500 fund", scheme:147625, fallback:27.6932, kind:"fund", altScheme:152106, altName:"MONIFTY500 ETF", altFallback:24.2343 },
-    { key:"JUNIOR", name:"NIFTY Next 50", vehicle:"JUNIORBEES", ticker:"JUNIORBEES", scheme:140085, fallback:775.6426, kind:"etf" },
-    { key:"GOLD", name:"Gold", vehicle:"GOLDBEES", ticker:"GOLDBEES", scheme:140088, fallback:102.9923, kind:"etf" }
+    { key:"N500", name:"NIFTY 500", vehicle:"MONIFTY500", scheme:152106, fallback:24.2343 },
+    { key:"JUNIOR", name:"NIFTY Next 50", vehicle:"JUNIORBEES", scheme:140085, fallback:775.6426 },
+    { key:"GOLD", name:"Gold", vehicle:"GOLDBEES", scheme:140088, fallback:102.9923 }
   ];
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const el = id => document.getElementById(id);
   const pad = n => String(n).padStart(2,"0");
   const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
-  const units = (n, kind) => kind === "fund" ? n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}) : Math.floor(n).toLocaleString("en-IN");
   const dateLabel = iso => { if (!iso) return "—"; const [y,m,d] = iso.split("-").map(Number); return `${d} ${MONTHS[m-1]} ${y}`; };
-  let state = { prices:{N500:27.6932,JUNIOR:775.6426,GOLD:102.9923,ALT:24.2343}, asOf:"24 Dec 2026", live:false };
+  let state = { prices:{N500:24.2343,JUNIOR:775.6426,GOLD:102.9923}, asOf:"24 Dec 2026" };
   let loading = false;
 
   function istNow(){
@@ -286,16 +213,13 @@
     el("status").textContent = "Fetching NAV…"; el("status").className = "state";
     try {
       const vals = await Promise.all(ASSETS.map(a => fetchNav(a.scheme)));
-      const alt = await fetchNav(ASSETS[0].altScheme).catch(() => null);
       ASSETS.forEach((a,i) => { state.prices[a.key] = vals[i].nav; });
-      if (alt) state.prices.ALT = alt.nav;
       const d = vals[0].date;
       const mm = /^(\d{2})-(\d{2})-(\d{4})$/.exec(d);
       state.asOf = mm ? `${Number(mm[1])} ${MONTHS[Number(mm[2])-1]} ${mm[3]}` : (d || "latest");
-      state.live = true;
       el("status").textContent = "Live NAV · AMFI"; el("status").className = "state live";
     } catch (err) {
-      state.live = false; state.asOf = "24 Dec 2026";
+      state.asOf = "24 Dec 2026";
       el("status").textContent = "Offline snapshot · 24 Dec 2026"; el("status").className = "state offline";
     } finally {
       loading = false; el("refreshBtn").disabled = false; el("refreshBtn").textContent = "Refresh";
@@ -303,19 +227,15 @@
     }
   }
 
-  function readInputs(){
-    const num = id => Math.max(0, Number(el(id).value || 0) || 0);
-    const cash = num("cashInput");
-    const cur = { N500:num("curN500"), JUNIOR:num("curJUNIOR"), GOLD:num("curGOLD") };
-    const total = cash + cur.N500 + cur.JUNIOR + cur.GOLD;
-    return { cash, cur, total };
-  }
   function render(){
     const nd = nextDecision();
     el("asOf").textContent = state.asOf;
     el("nextSignal").textContent = dateLabel(nd.sig);
     el("nextExec").textContent = dateLabel(nd.exec);
-    const { cash, cur, total } = readInputs();
+    const num = id => Math.max(0, Number(el(id).value || 0) || 0);
+    const cash = num("cashInput");
+    const cur = { N500:num("curN500"), JUNIOR:num("curJUNIOR"), GOLD:num("curGOLD") };
+    const total = cash + cur.N500 + cur.JUNIOR + cur.GOLD;
     const target = total / 3;
     let buys = 0, sells = 0;
     const rows = ASSETS.map(a => {
@@ -328,33 +248,29 @@
       const amt = Math.abs(diff);
       const u = price > 0 ? amt / price : 0;
       return `<tr class="${action === "Buy" ? "target" : ""}">
-        <td><div class="asset-cell"><span class="asset-name">${a.name}</span><span class="asset-code">${a.key === "N500" ? "33.3% · index fund" : a.key === "JUNIOR" ? "33.3% · Next 50" : "33.3% · gold"}</span></div></td>
+        <td><div class="asset-cell"><span class="asset-name">${a.name}</span><span class="asset-code">33.3%</span></div></td>
         <td><div class="asset-cell"><span>${a.vehicle}</span><span class="asset-code">NAV ₹${price.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}</span></div></td>
         <td class="num">${current ? inr(current) : "—"}</td>
         <td class="num">${inr(target)}</td>
         <td class="num ${action.toLowerCase()}">${action}</td>
         <td class="num">${action === "Hold" ? "—" : inr(amt)}</td>
-        <td class="num">${action === "Hold" ? "—" : units(u, a.kind)}</td>
+        <td class="num">${action === "Hold" ? "—" : Math.floor(u).toLocaleString("en-IN")}</td>
       </tr>`;
     }).join("");
     el("orderRows").innerHTML = rows;
     const fresh = cur.N500 + cur.JUNIOR + cur.GOLD === 0;
     el("verb").textContent = fresh ? "Buy equal thirds" : (sells === 0 ? (buys === 0 ? "Hold" : "Top up") : "Rebalance");
     el("verb").className = "verb" + (sells === 0 && buys === 0 ? " hold" : "");
-    el("targetTicker").textContent = "33.3 × 3";
-    el("targetDesc").textContent = "NIFTY 500 index fund  +  JUNIORBEES  +  GOLDBEES";
     if (!total) {
       el("instruction").textContent = "Enter fresh money or current holdings to get the orders.";
     } else if (fresh) {
-      el("instruction").textContent = `Buy ${inr(target)} of each sleeve at the next session close. Then rebalance only at month-end.`;
+      el("instruction").textContent = `Buy ${inr(target)} of each ETF at the next session close.`;
     } else if (buys === 0 && sells === 0) {
-      el("instruction").textContent = "Already balanced. Do nothing until the next month-end signal.";
+      el("instruction").textContent = "Already balanced. Do nothing until next month-end.";
     } else {
       el("instruction").textContent = `${buys} buy and ${sells} sell orders to restore 33.3% each at the next session close.`;
     }
-    el("totalLine").innerHTML = `<b>Total book ${inr(total)}</b> · target ${inr(target)} per sleeve. ${fresh ? "Fresh cash: buy the three sleeves at the next session close." : "Existing holdings: place the buy/sell orders at the next session close."}`;
-    const altPrice = state.prices.ALT || 24.2343;
-    el("altLine").innerHTML = `<b>MONIFTY500 ETF alternative:</b> for the NIFTY 500 sleeve, ${inr(target)} buys ≈ ${Math.floor(target / altPrice).toLocaleString("en-IN")} units at latest NAV ₹${altPrice.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}. Use the index fund or the ETF, not both, for this sleeve.`;
+    el("totalLine").innerHTML = `<b>Total book ${inr(total)}</b> · target ${inr(target)} per sleeve.`;
   }
 
   el("refreshBtn").addEventListener("click", loadLive);
